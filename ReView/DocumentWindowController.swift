@@ -457,18 +457,42 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate, NSTo
     /// File > Print… (⌘P). Printing goes through PDFView, which shows the standard Print panel
     /// and handles page scaling and rotation. This method catches the menu's printDocument:
     /// before NSDocument's own implementation (which is no longer needed).
-    @objc func printDocument(_ sender: Any?) {
+    @objc func printOurDocument(_ sender: Any?) {
         if store.printingRestricted {
             let alert = NSAlert()
             alert.messageText = "This document doesn't allow printing."
             if let window { alert.beginSheetModal(for: window) } else { alert.runModal() }
             return
         }
-        guard let pdfView = store.pdfView, let printInfo = document?.printInfo else {
+        let printInfo = NSPrintInfo(dictionary: [:])
+        guard let window, let pdfDocument = store.pdfView?.document else {
             NSSound.beep()
             return
         }
-        pdfView.print(with: printInfo, autoRotate: true, pageScaling: .pageScaleDownToFit)
+        
+        // Start with the orientation that suits the first page; the panel lets the user change it.
+        if let first = pdfDocument.page(at: 0) {
+            var size = first.bounds(for: .cropBox).size
+            if first.rotation % 180 != 0 { size = CGSize(width: size.height, height: size.width) }
+            printInfo.orientation = size.width > size.height ? .landscape : .portrait
+        }
+
+        printInfo.scalingFactor = 1.0
+        printInfo.topMargin = 0
+        printInfo.bottomMargin = 0
+        printInfo.leftMargin = 0
+        printInfo.rightMargin = 0
+        
+
+        guard let operation = pdfDocument.printOperation(for: printInfo,
+                                                         scalingMode: .pageScaleNone,
+                                                         autoRotate: false) else {
+            return
+        }
+        operation.printPanel.options = [.showsCopies, .showsPageRange, .showsPaperSize,
+                                        .showsOrientation, .showsScaling, .showsPreview]
+        operation.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
+        
     }
 
     // MARK: Quartz filters

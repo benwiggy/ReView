@@ -17,6 +17,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "B5FB8B62308F5B5A004D514C"
                BuildableName = "ReView.app"
+               BlueprintName = "ReView"
                ReferencedContainer = "container:ReView.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -46,6 +47,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "B5FB8B62308F5B5A004D514C"
             BuildableName = "ReView.app"
+            BlueprintName = "ReView"
             ReferencedContainer = "container:ReView.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -69,6 +71,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "B5FB8B62308F5B5A004D514C"
             BuildableName = "ReView.app"
+            BlueprintName = "ReView"
             ReferencedContainer = "container:ReView.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

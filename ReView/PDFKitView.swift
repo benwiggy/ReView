@@ -27,7 +27,7 @@ struct PDFKitView: NSViewRepresentable {
         coordinator.lastRevision = store.pageRevision
         coordinator.attach(to: view)
         coordinator.monitor = MarkupEventMonitor(view: view, store: store)
-        DispatchQueue.main.async { [weak store] in store?.refreshZoom() }
+        DispatchQueue.main.async { [weak store] in store?.applyDefaultZoom() }
         return view
     }
 

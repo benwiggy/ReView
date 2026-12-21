@@ -14,6 +14,8 @@ MacOS has some incredibly powerful and flexible APIs for viewing, printing and c
 
 # Release Notes
 
+v.2.15: Fix for printing issues. 
+
 v.2.01. Fix for issue with 'Go to Page' dialog.
 
 ### v.2.0 New Release!

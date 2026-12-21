@@ -45,7 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MenuBuilder.buildMainMenu()
-    }
+    }    
 
     // A viewer shouldn't conjure up an empty document at launch; use File > New or Open.
     func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool { false }

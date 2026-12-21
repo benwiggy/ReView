@@ -13,6 +13,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.direction) private var direction = 0
     @AppStorage(AppSettings.Key.firstPageIsCover) private var firstPageIsCover = false
     @AppStorage(AppSettings.Key.pageBreaks) private var pageBreaks = true
+    @AppStorage(AppSettings.Key.defaultZoom) private var defaultZoom = 1
     @AppStorage(AppSettings.Key.showSidebar) private var showSidebar = true
     @AppStorage(AppSettings.Key.sidebarTab) private var sidebarTab = 0
     @AppStorage(AppSettings.Key.sidebarWidth) private var sidebarWidth = 250.0
@@ -39,6 +40,11 @@ struct SettingsView: View {
                 }
                 Toggle("First page is cover (two-page styles)", isOn: $firstPageIsCover)
                 Toggle("Show page breaks", isOn: $pageBreaks)
+                Picker("Default zoom", selection: $defaultZoom) {
+                    Text("Fit Page").tag(0)
+                    Text("Fit Width").tag(1)
+                    Text("Actual Size").tag(2)
+                }
             }
             
             Section("Annotations") {
@@ -72,6 +78,6 @@ struct SettingsView: View {
                 .font(.caption).foregroundStyle(.secondary)
         }
         .formStyle(.grouped)
-        .frame(width: 480, height: 540)
+        .frame(width: 480, height: 675)
     }
 }

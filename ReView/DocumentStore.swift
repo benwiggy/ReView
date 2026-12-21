@@ -561,6 +561,30 @@ final class DocumentStore: ObservableObject {
     }
 
     func zoomActualSize() { setZoomPercent(100) }
+    
+    /// Applies the Default zoom setting when a document's view first appears. Fit Width is PDFKit's own
+    /// auto-scaling (which follows window resizing). Fit Page and Actual Size need the window laid out,
+    /// so this retries briefly until the scroll view has a size.
+    func applyDefaultZoom(attempt: Int = 0) {
+        guard let pdfView else { return }
+        let choice = UserDefaults.standard.integer(forKey: AppSettings.Key.defaultZoom)
+        if choice == 1 {
+            pdfView.autoScales = true
+            refreshZoom()
+            return
+        }
+        guard pdfView.window != nil,
+              let scroll = pdfView.documentView?.enclosingScrollView,
+              scroll.contentSize.width > 0, scroll.contentSize.height > 0 else {
+            if attempt < 10 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
+                    self?.applyDefaultZoom(attempt: attempt + 1)
+                }
+            }
+            return
+        }
+        if choice == 0 { zoomToFit() } else { zoomActualSize() }
+    }
 
     /// Re-read the PDF view's scale (it also changes by itself in fit-to-window mode and on other screens).
     func refreshZoom() {

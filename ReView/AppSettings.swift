@@ -17,6 +17,7 @@ enum AppSettings {
         static let direction = "scrollDirection"           // 0 vertical, 1 horizontal
         static let firstPageIsCover = "firstPageIsCover"
         static let pageBreaks = "showPageBreaks"
+        static let defaultZoom = "defaultZoom"             // 0 fit page, 1 fit width, 2 actual size
         static let showSidebar = "showSidebar"
         static let sidebarTab = "sidebarTab"    // 0 thumbnails, 1 bookmarks, 2 annotations.
         static let sidebarWidth = "sidebarWidth"
@@ -33,6 +34,7 @@ enum AppSettings {
             Key.direction: 0,
             Key.firstPageIsCover: false,
             Key.pageBreaks: true,
+            Key.defaultZoom: 1,
             Key.showSidebar: true,
             Key.sidebarTab: 0,
             Key.sidebarWidth: 210.0,

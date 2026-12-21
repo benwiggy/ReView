@@ -105,7 +105,7 @@ enum MenuBuilder {
             item("Export as Images…", #selector(DocumentWindowController.exportImages(_:)), "e", [.command, .shift]),
             item("Split at Bookmarks…", #selector(DocumentWindowController.splitAtBookmarks(_:))),
             .separator(),
-            item("Print…", #selector(NSDocument.printDocument(_:)), "p")
+            item("Print…", #selector(DocumentWindowController.printOurDocument(_:)), "p")
         ]))
 
         // Edit
